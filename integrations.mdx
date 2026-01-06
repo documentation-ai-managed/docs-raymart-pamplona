@@ -1,0 +1,170 @@
+---
+title: Integrations and Customization
+description: Connect Raymart Pamplona with third-party tools and customize your documentation space for seamless workflows.
+---
+
+## Overview
+
+Raymart Pamplona supports seamless integrations with popular third-party tools, allowing you to sync documents, automate workflows, and customize your space. You can import content from various sources, set up webhooks for real-time notifications, and apply custom themes using your brand colors like `#3B82F6`.
+
+<Callout kind="tip">
+  Start with the [Integrations dashboard](https://dashboard.example.com/integrations) to connect your first app.
+</Callout>
+
+## Third-Party Integrations
+
+Connect Raymart Pamplona to external services for enhanced collaboration and automation.
+
+<Columns cols={3}>
+  <Card title="Slack" icon="message-circle" href="https://slack.com" target="_blank">
+    Receive document update notifications in your Slack channels.
+  </Card>
+  <Card title="GitHub" icon="github" href="https://github.com" target="_blank">
+    Sync repositories and automatically publish changelogs.
+  </Card>
+  <Card title="Google Drive" icon="file-text" href="https://drive.google.com" target="_blank">
+    Import Markdown files directly from your Drive folders.
+  </Card>
+</Columns>
+
+## Import and Export Options
+
+You import documents from Markdown, HTML, or ZIP archives and export to PDF, HTML, or Markdown for sharing.
+
+<Tabs>
+  <Tab title="Import" icon="upload">
+    <Steps>
+      <Step title="Prepare Files" icon="file">
+        Organize your Markdown files in a ZIP archive or select individual files.
+      </Step>
+      <Step title="Upload" icon="cloud-upload">
+        Navigate to <kbd>Settings</kbd> > <kbd>Import</kbd> and upload your files.
+      </Step>
+      <Step title="Review and Publish">
+        Preview changes and publish to your documentation space.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Export" icon="download">
+    ```bash
+    curl -X POST https://api.example.com/v1/export \
+      -H "Authorization: Bearer YOUR_API_KEY" \
+      -d '{"format": "pdf", "pages": ["introduction", "quickstart"]}'
+    ```
+    Exports generate downloadable links valid for 24 hours.
+  </Tab>
+</Tabs>
+
+## Webhook Setup
+
+Webhooks enable real-time automation. Configure them in your space settings to trigger events like document updates.
+
+<Steps>
+  <Step title="Create Webhook" icon="link">
+    Go to <kbd>Settings</kbd> > <kbd>Webhooks</kbd> > <kbd>New Webhook</kbd>.
+  </Step>
+  <Step title="Add Endpoint">
+    Enter your endpoint URL, such as `https://your-webhook-url.com/webhook`.
+  </Step>
+  <Step title="Select Events">
+    Choose events like `document.updated` or `space.published`.
+  </Step>
+  <Step title="Test and Save">
+    Send a test payload and save the configuration.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  // Handle incoming webhook
+  app.post('/webhook', (req, res) => {
+    const event = req.headers['x-raymart-event'];
+    const payload = req.body;
+    
+    if (event === 'document.updated') {
+      console.log(`Document ${payload.id} updated`);
+    }
+    
+    res.status(200).send('OK');
+  });
+  ```
+  ```python
+  # Handle incoming webhook
+  from flask import Flask, request
+
+  app = Flask(__name__)
+
+  @app.route('/webhook', methods=['POST'])
+  def webhook():
+      event = request.headers.get('X-Raymart-Event')
+      payload = request.json
+      
+      if event == 'document.updated':
+          print(f"Document {payload['id']} updated")
+      
+      return 'OK', 200
+  ```
+</CodeGroup>
+
+<Callout kind="alert">
+  Always validate webhook signatures using the `X-Raymart-Signature` header to prevent unauthorized requests.
+</Callout>
+
+<Response tabs="Success,Error">
+  ```json
+  {
+    "event": "document.updated",
+    "space_id": "space_123",
+    "document_id": "doc_456",
+    "timestamp": "2024-10-15T10:30:00Z"
+  }
+  ```
+  ```json
+  {
+    "error": "Invalid signature",
+    "code": 401
+  }
+  ```
+</Response>
+
+## Custom Themes and Branding
+
+Tailor your documentation space with custom CSS and themes. Apply your brand color `#3B82F6` directly.
+
+<Expandable title="Basic Theme Configuration" default-open="true">
+  Edit your theme JSON in space settings:
+
+  ```json
+  {
+    "primaryColor": "#3B82F6",
+    "fontFamily": "Inter, sans-serif",
+    "logoUrl": "https://your-logo.com/logo.png"
+  }
+  ```
+</Expandable>
+
+<Expandable title="Advanced CSS Customization">
+  Inject custom CSS for deeper personalization:
+
+  ```css
+  :root {
+    --primary: #3B82F6;
+  }
+
+  .header {
+    background: var(--primary);
+    color: white;
+  }
+  ```
+</Expandable>
+
+```mermaid
+graph LR
+    A[Raymart Pamplona] --> B[Webhook Trigger]
+    B --> C[Slack Notification]
+    B --> D[GitHub Update]
+    A --> E[Custom Theme]
+    E --> F[Branded Docs]
+```
+
+Ready to integrate? Check the [quickstart](/quickstart) for initial setup or explore [authentication](/authentication) for secure API access.

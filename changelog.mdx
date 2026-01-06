@@ -1,0 +1,134 @@
+---
+title: Changelog
+description: Track the latest updates, improvements, and new features in Raymart Pamplona.
+---
+
+## Recent Updates
+
+Stay informed about Raymart Pamplona's evolution. You receive automatic notifications for major releases, and you access full details here. Review changes by version to understand impacts on your documentation workflows.
+
+<Callout kind="info">
+  Upgrade to the latest version for optimal performance and security. Run `npm update raymart-pamplona` in your project directory.
+</Callout>
+
+<Update label="2024-10-15" description="v1.3.0" tags={["feature", "improvement", "bugfix"]}>
+
+## New Features
+
+- Added real-time collaboration for shared documentation spaces, enabling multiple users to edit simultaneously.
+- Introduced AI-powered search suggestions to help you find content faster across your docs.
+
+## Improvements
+
+- Enhanced MDX parsing speed by 40%, reducing load times for large documentation sites.
+- Improved mobile responsiveness with better touch targets and navigation.
+
+## Bug Fixes
+
+- Fixed rendering issues with nested `{code blocks}` in JSX components.
+- Resolved authentication token refresh errors during long editing sessions.
+
+<CodeGroup tabs="JavaScript,TypeScript">
+````javascript
+// Migration: Update your import for new collaboration API
+import { useCollaboration } from '@raymart-pamplona/core';
+// Old: import { collab } from '@raymart-pamplona/v1';
+````
+
+````typescript
+// Migration: Update your import for new collaboration API
+import type { CollaborationState } from '@raymart-pamplona/core';
+import { useCollaboration } from '@raymart-pamplona/core';
+// Old: import { collab } from '@raymart-pamplona/v1';
+````
+</CodeGroup>
+
+</Update>
+
+<Update label="2024-09-20" description="v1.2.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Launched custom component marketplace, allowing you to install community MDX components directly.
+- Added webhook support for integrating documentation updates with your CI/CD pipeline.
+
+## Improvements
+
+- Optimized image loading with lazy-loading and WebP support for faster page renders.
+
+## Bug Fixes
+
+- Corrected table alignment issues in Markdown tables with complex headers.
+- Patched potential XSS vulnerabilities in user-generated content rendering.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.1.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Introduced version history and rollback for documentation pages.
+- Added full-text search across all projects in your workspace.
+
+## Breaking Changes
+
+- Removed deprecated `<LegacyComponent>` in favor of standard MDX components. Update your custom pages accordingly.
+
+## Bug Fixes
+
+- Fixed frontmatter parsing errors with multi-line descriptions.
+
+<Steps>
+  <Step title="Migrate Breaking Changes" icon="settings">
+    Review your custom MDX files for deprecated components.
+  </Step>
+  <Step title="Test Locally" icon="play">
+    Run `npm run dev` and verify rendering.
+  </Step>
+  <Step title="Deploy" icon="upload">
+    Push changes to update your live docs.
+  </Step>
+</Steps>
+
+</Update>
+
+## Upcoming Features
+
+Raymart Pamplona continues to evolve based on your feedback. Preview what's coming next.
+
+<Columns cols={3}>
+  <Card title="AI Content Generation" icon="sparkles" href="/introduction">
+    Generate documentation drafts automatically from your API specs.
+  </Card>
+  <Card title="Advanced Analytics" icon="bar-chart-3" href="/quickstart">
+    Track page views, search queries, and user engagement in your docs.
+  </Card>
+  <Card title="Multi-Language Support" icon="globe" href="/authentication">
+    Translate and localize your documentation spaces effortlessly.
+  </Card>
+</Columns>
+
+## How to Stay Updated
+
+<ExpandableGroup>
+  <Expandable title="Subscribe to Notifications" default-open="true">
+    Enable email or Slack notifications in your workspace settings to get instant alerts on new releases.
+  </Expandable>
+  <Expandable title="Check Version Programmatically">
+    Use the API to fetch the latest changelog:
+
+````javascript
+// Fetch latest updates
+const response = await fetch('https://api.example.com/v1/changelog', {
+  headers: { Authorization: `Bearer ${YOUR_TOKEN}` }
+});
+const updates = await response.json();
+console.log(updates);
+````
+
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="tip">
+  Join the community Discord for early access to betas and feature requests at https://discord.gg/raymart.
+</Callout>

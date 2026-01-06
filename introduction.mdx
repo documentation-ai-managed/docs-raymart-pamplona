@@ -1,0 +1,116 @@
+---
+title: Introduction to Raymart Pamplona
+description: Discover Raymart Pamplona, a versatile documentation platform designed for organizing and managing project documentation efficiently.
+---
+
+## Overview
+
+Raymart Pamplona provides a centralized space to organize, manage, and share your project documentation. You create structured docs, collaborate with teams, and customize layouts to fit your needs. This platform scales from small projects to enterprise workflows, ensuring your knowledge stays accessible and up-to-date.
+
+## Key Features
+
+Raymart Pamplona stands out with powerful tools for documentation management.
+
+<Columns cols={3}>
+  <Card title="Organized Spaces" icon="folder" href="#quick-navigation">
+    Group docs into spaces, folders, and pages for intuitive navigation.
+  </Card>
+  <Card title="Real-time Collaboration" icon="users" href="/quickstart">
+    Edit docs together with live previews and version history.
+  </Card>
+  <Card title="Customizable Themes" icon="palette" href="#brand-guidelines">
+    Apply your brand colors like `#3B82F6` for a professional look.
+  </Card>
+</Columns>
+
+These features help you maintain clean, searchable documentation without complexity.
+
+## Quick Start
+
+Get started in minutes with these steps.
+
+<Steps>
+  <Step title="Create Account" icon="user-plus">
+    Sign up at `https://raymartpamplona.com/register` with your email.
+  </Step>
+  <Step title="Set Up Space" icon="folder-plus">
+    Create your first documentation space and add pages.
+  </Step>
+  <Step title="Embed Docs" icon="code">
+    Use the embed code to integrate docs into your site.
+
+    <CodeGroup tabs="HTML,React">
+      ```html
+      <iframe src="https://docs.raymartpamplona.com/your-space" width="100%" height="600"></iframe>
+      ```
+      ```jsx
+      import { Embed } from '@raymartpamplona/embed';
+
+      <Embed spaceId="your-space-id" height={600} />
+      ```
+    </CodeGroup>
+  </Step>
+</Steps>
+
+## Quick Navigation Guide
+
+Navigate effortlessly with these core sections:
+
+<Tabs>
+  <Tab title="Dashboard" icon="layout">
+    Access your spaces, recent edits, and analytics from the main dashboard.
+  </Tab>
+  <Tab title="Editor" icon="edit-3">
+    Write in Markdown or rich text with live previews.
+  </Tab>
+  <Tab title="Settings" icon="settings">
+    Manage users, permissions, and themes.
+  </Tab>
+</Tabs>
+
+## Why Choose Raymart Pamplona
+
+<Callout kind="success">
+  Choose Raymart Pamplona for its balance of simplicity and power. You avoid bloated tools while gaining enterprise-grade features like search, versioning, and API access. Teams report 40% faster onboarding thanks to intuitive organization.
+</Callout>
+
+It integrates seamlessly with GitHub, Slack, and custom webhooks at `https://your-webhook-url.com/webhook`.
+
+## Brand Guidelines
+
+Maintain consistency with Raymart Pamplona's brand.
+
+<Expandable title="Primary Color Usage" default-open="true">
+  Use the primary brand color `#3B82F6` for accents and links.
+
+  ```css
+  :root {
+    --brand-primary: #3B82F6;
+  }
+
+  a {
+    color: var(--brand-primary);
+  }
+  ```
+
+  Avoid using it for text backgrounds to ensure readability.
+</Expandable>
+
+<Expandable title="Typography and Icons">
+  Pair with sans-serif fonts and Lucide icons for a modern feel.
+</Expandable>
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="Quickstart Guide" icon="zap" href="/quickstart">
+    Dive into full setup and advanced features.
+  </Card>
+  <Card title="Authentication" icon="lock" href="/authentication">
+    Secure your spaces with API keys and OAuth.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Explore the <a href="#quick-navigation">navigation guide</a> or jump to <a href="/quickstart">Quickstart</a> next.
+</Callout>

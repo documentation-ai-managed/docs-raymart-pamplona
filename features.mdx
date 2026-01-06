@@ -1,0 +1,130 @@
+---
+title: Core Features
+description: Explore the essential tools and capabilities of Raymart Pamplona for effective documentation management.
+---
+
+## Overview
+
+Raymart Pamplona provides powerful tools to create, organize, collaborate on, and maintain your documentation. You streamline workflows with intuitive document creation, flexible organization, real-time collaboration, and robust search capabilities. These features ensure your projects stay accessible and up-to-date.
+
+<Columns cols={2}>
+  <Card title="Document Creation" icon="edit-3" href="#document-creation">
+    Build rich documents with markdown support and visual editors.
+  </Card>
+  <Card title="Project Organization" icon="folder" href="#project-organization">
+    Structure your content with folders and nested hierarchies.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#collaboration">
+    Share and edit docs with teams in real time.
+  </Card>
+  <Card title="Search & History" icon="search" href="#search-history">
+    Find content quickly and track changes over time.
+  </Card>
+</Columns>
+
+## Document Creation and Formatting
+
+Create new documents directly from the dashboard. You choose between markdown for precise control or a WYSIWYG editor for quick drafting.
+
+<Steps>
+  <Step title="Start a New Document" icon="plus">
+    Click the "New Document" button in your project dashboard.
+  </Step>
+  <Step title="Select Format" icon="edit">
+    Choose Markdown or Visual Editor from the format options.
+  </Step>
+  <Step title="Add Content" icon="type">
+    Write your content. Use markdown syntax for headings, lists, and code blocks.
+  </Step>
+  <Step title="Preview and Save" icon="eye">
+    Preview changes live and save to commit.
+  </Step>
+</Steps>
+
+<Tabs>
+  <Tab title="Markdown" icon="code">
+    Use standard markdown for advanced formatting.
+
+    <CodeGroup tabs="Headings,Lists,Code">
+      ```markdown
+      ## H2 Heading
+      ### H3 Subheading
+
+      Content follows.
+      ```
+      ```markdown
+      - Unordered list item
+      1. Ordered list item
+      - Nested item
+        - Deeper nest
+      ```
+      ```javascript
+      function example() {
+        console.log("Hello, Raymart Pamplona!");
+      }
+      ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Visual Editor" icon="edit-3">
+    Drag-and-drop interface for non-technical users.
+
+    Supports bold, italics, links, and embedded images without syntax knowledge.
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Embed images by dragging files into the editor or pasting URLs. Supported formats include PNG, JPG, and SVG.
+</Callout>
+
+## Project Organization and Folders
+
+Organize documents into folders for better navigation. Create unlimited nested folders to match your project structure.
+
+```
+- Projects/
+  - Frontend/
+    - Components.mdx
+    - API.mdx
+  - Backend/
+    - Endpoints.mdx
+- Templates/
+  - README.mdx
+```
+
+Drag and drop to rearrange. Folders inherit permissions from parent projects.
+
+## Collaboration and Sharing Options
+
+Invite team members with role-based access: Viewer, Editor, Admin. Enable real-time editing with live cursors and comments.
+
+<Expandable title="Share Links" default-open="true">
+  Generate public or private share links with expiration dates. Track views and edits.
+
+  Example share URL: `https://docs.raymartpamplona.com/project/123/share`
+</Expandable>
+
+<Callout kind="success">
+  Use @mentions in comments to notify collaborators instantly.
+</Callout>
+
+## Search and Version History
+
+Search across all documents with full-text indexing. Filter by folder, tags, or date.
+
+| Feature | Description | Example Query |
+|---------|-------------|---------------|
+| Full-Text Search | Matches titles and content | `authentication flow` |
+| Advanced Filters | By folder or modified date | `folder:api since:2024-01-01` |
+| Version History | Rollback to any version | View diffs between commits |
+
+Access history via the document menu. Compare changes and restore previous versions.
+
+```mermaid
+graph TD
+    A[Current Doc] --> B[View History]
+    B --> C[Select Version]
+    C --> D[Compare Diffs]
+    D --> E[Restore]
+```
+
+These core features empower you to manage documentation efficiently. Start by creating your first document and explore folders for organization.
